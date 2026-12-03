@@ -345,4 +345,39 @@ The game concludes with a knowledge check covering MEDDPICC definitions and spec
       },
     ],
   },
+  {
+    id: "enabler-quiz",
+    title: "What Kind of Sales Enabler Are You?",
+    shortDescription:
+      "A magazine-style personality quiz that sorts enablement professionals into five enabler types.",
+    fullDescription: `
+      <p>Built as part of an assignment on my personal philosophy of enablement, this quiz takes the classic magazine personality test and points it at the enablement profession. Ten scenario-based questions sort players into one of five types: the Revenue Architect, the Field Coach, the Curator, the Performance Detective, and the Experience Designer.</p>
+
+      <p>Each result includes:</p>
+      <ul>
+        <li>A superpower and a blind spot for that enabler type</li>
+        <li>A complementary "work bestie" type to partner with</li>
+        <li>A one-sentence definition of enablement in that type's voice</li>
+        <li>Recommended reading and a full score breakdown across all five types</li>
+      </ul>
+
+      <p>It's a playful lens rather than a validated assessment, designed as a conversation starter about how enablement professionals approach their work. (My result: the Experience Designer.)</p>
+    `,
+    thumbnail: "./images/enabler-quiz.jpg",
+    fullImage: "./images/enabler-quiz.jpg",
+    tags: ["Gamification", "Instructional Design"],
+    tools: [
+      "HTML, CSS, Javascript",
+      "Anthropic's Claude",
+    ],
+    duration: "1 day",
+    role: "Instructional Designer & Developer",
+    links: [
+      {
+        text: "Take the Quiz",
+        url: "https://chels-townsend.github.io/enabler-quiz/",
+        primary: true,
+      },
+    ],
+  },
 ];
