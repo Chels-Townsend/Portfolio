@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Kind of Enabler?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful glossy-magazine quiz, confident and a little cheeky
+   IDEA: the "Take our quiz!" spread from a lifestyle magazine, mostly-A's tally included
+   PICTURE: the quiz card itself under a masthead with a printed starburst sticker
+   COLOUR and TYPE: sunny yellow ground, deep ink, hot pink accent; Abril Fatface + Work Sans
+   LAYOUT: masthead band, one question card at a time, then a full results spread */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffd84d,#17131c);--ink:light-dark(#1d1626,#f6f0e6);--card:light-dark(#fffdf7,#241d2b);
+--pink:light-dark(#e8185f,#ff4f8b);--soft:light-dark(#fff1b8,#2f2637);--line:light-dark(#1d1626,#4a3d55);--mut:light-dark(#4b4255,#c3b8cc);--head:light-dark(#1d1626,#ffd84d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;border-bottom:3px solid var(--line);padding-bottom:20px}
+.kicker{font-weight:700;color:var(--pink);font-size:15px;margin:0 0 6px}
+h1{font:400 clamp(34px,6vw,58px)/1.02 "Abril Fatface",Georgia,serif;margin:0;text-wrap:balance;color:var(--head)}
+.dek{margin:12px 0 0;max-width:56ch;font-size:17px}
+.burst{width:150px;height:150px;flex:none;transform:rotate(-8deg)}
+.burst text{font:700 15px "Work Sans",sans-serif;fill:#fff}
+.burst .big{font:400 30px "Abril Fatface",serif}
+.card{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:8px 8px 0 var(--line);padding:clamp(20px,3.5vw,40px);margin-top:28px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600;font-size:14px;color:var(--mut)}
+.bar{height:10px;border-radius:99px;background:var(--soft);border:2px solid var(--line);overflow:hidden;margin:10px 0 22px}
+.bar i{display:block;height:100%;background:var(--pink);transition:width .35s ease}
+.q{font:400 clamp(24px,3.6vw,34px)/1.12 "Abril Fatface",Georgia,serif;margin:0 0 20px;text-wrap:balance}
+.opts{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.opt{display:flex;gap:14px;align-items:center;width:100%;min-height:52px;text-align:left;font:500 16px/1.4 "Work Sans",sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;transition:transform .12s,background .12s}
+.opt:hover{background:var(--soft);transform:translateX(3px)}
+.opt[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--pink)}
+.opt b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid currentColor;font-weight:700;font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.btn{min-height:46px;padding:10px 20px;font:700 15px "Work Sans",sans-serif;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--ink);color:var(--card)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.res h2{font:400 clamp(36px,6vw,56px)/1.02 "Abril Fatface",Georgia,serif;margin:6px 0 4px;color:var(--pink);text-wrap:balance}
+.tag{font-size:19px;font-weight:600;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:20px 0}
+.box{background:var(--soft);border-radius:12px;padding:14px 16px}
+.box h3{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--pink)}
+.box p{margin:0}
+.def{font:400 clamp(20px,2.6vw,25px)/1.3 "Abril Fatface",Georgia,serif;border-left:6px solid var(--pink);padding-left:16px;margin:22px 0}
+.tally{display:grid;gap:8px;margin:8px 0 0}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.row .t{height:16px;background:var(--soft);border-radius:99px;overflow:hidden;border:2px solid var(--line)}
+.row .t i{display:block;height:100%;background:var(--ink)}
+.row.top .t i{background:var(--pink)}
+.row span:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.sec{font-weight:700;margin:26px 0 6px;font-size:17px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:14px}
+.types div{border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.types strong{display:block;font:400 19px/1.15 "Abril Fatface",Georgia,serif;margin-bottom:4px}
+.types p{margin:0;font-size:14px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+.hide{display:none}
+.pop{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.opt,.bar i{transition:none}}
+@media(max-width:600px){.mast{grid-template-columns:1fr}.burst{width:110px;height:110px;justify-self:end;margin-top:-10px}.row{grid-template-columns:8.5em minmax(0,1fr) 2.6em;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+  <div class="wrap mast">
+    <div>
+      <p class="kicker">The enablement issue · Personality quiz</p>
+      <h1>What kind of sales enabler are you?</h1>
+      <p class="dek">Ten questions, no wrong answers, one deeply flattering (and slightly called-out) result. Pick the answer that feels most like you on a regular Tuesday.</p>
+    </div>
+    <svg class="burst" viewBox="0 0 150 150" aria-hidden="true"><polygon id="star" fill="var(--pink)" stroke="var(--line)" stroke-width="3"/><text x="75" y="70" text-anchor="middle" class="big">10 Qs</text><text x="75" y="94" text-anchor="middle">2 minutes!</text></svg>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <section id="quiz" class="card" aria-live="polite">
+      <div class="meta"><span id="count"></span><span id="hint">Tap an answer to continue</span></div>
+      <div class="bar"><i id="prog"></i></div>
+      <div id="qbox"></div>
+      <div class="nav"><button class="btn" id="back">Back</button><button class="btn go" id="next">Next</button></div>
+    </section>
+
+    <section id="result" class="card res hide" aria-live="polite"></section>
+
+    <section class="card" style="box-shadow:none">
+      <p class="sec" style="margin-top:0">Meet the five enablers</p>
+      <div class="types" id="types"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const T={
+ R:{name:"The Revenue Architect",short:"Revenue Architect",tag:"If it doesn't move a number, why are we doing it?",
+  body:"You see enablement as a business function first and a learning function second. Every program you build starts with a metric (win rate, ramp time, deal size) and ends with a slide proving it moved. Leaders love you because you speak their language.",
+  power:"Getting executive buy-in and budget, because you tie everything to pipeline and revenue.",
+  blind:"Not everything worth doing shows up in this quarter's numbers. Culture, confidence, and manager habits pay off slowly.",
+  pair:"The Field Coach, who makes sure behavior actually changes in the deal.",
+  def:"Enablement is the investment a company makes so its revenue teams win more, faster, and it should be measured that way.",
+  read:"The Success Case Method (Brinkerhoff); Kirkpatrick's Four Levels of Training Evaluation"},
+ C:{name:"The Field Coach",short:"Field Coach",tag:"Training is the warm-up. The game is in the field.",
+  body:"You know a workshop is only the start. You live in call recordings, deal reviews, and role-plays, and you measure success by whether people do things differently next week. Reps trust you because you've been in the trenches with them.",
+  power:"Turning knowledge into behavior through practice, feedback, and reinforcement.",
+  blind:"You can't coach everyone yourself. Without systems and manager buy-in, your impact caps out at your calendar.",
+  pair:"The Curator, who scales what you teach so it lives beyond the session.",
+  def:"Enablement is helping people do the job better in the real moments that matter, and sticking around until they can.",
+  read:"The Coaching Habit (Bungay Stanier); Make It Stick (Brown, Roediger, McDaniel)"},
+ L:{name:"The Curator",short:"Curator",tag:"The right answer, in the right place, in thirty seconds.",
+  body:"You believe the fastest way to help a rep is to make sure they never have to hunt. Playbooks, battlecards, hubs, naming conventions: you build the systems everyone else relies on and quietly retire what's outdated. Chaos makes you itchy.",
+  power:"Scale. Your work helps hundreds of people at the moment of need without you in the room.",
+  blind:"A perfectly organized library still fails if people don't know how to use what's in it.",
+  pair:"The Experience Designer, who makes the content something people want to engage with.",
+  def:"Enablement is removing friction so every customer-facing person has what they need, when they need it.",
+  read:"Design for How People Learn (Dirksen); Building a Second Brain (Forte)"},
+ D:{name:"The Performance Detective",short:"Performance Detective",tag:"Before we build a course, can I ask a few questions?",
+  body:"You suspect that most \"training problems\" aren't. You dig into comp plans, tools, processes, and expectations before you build anything, and you're happiest when the fix turns out to be something nobody expected. You think like a consultant.",
+  power:"Solving the actual problem, which saves the company from building training nobody needed.",
+  blind:"Stakeholders sometimes just want the thing they asked for. Analysis without a quick win can read as stalling.",
+  pair:"The Revenue Architect, who helps you frame your findings in business terms.",
+  def:"Enablement is improving performance across the system, and training is only one of the tools for doing it.",
+  read:"Human Competence (Gilbert); Analyzing Performance Problems (Mager & Pipe)"},
+ X:{name:"The Experience Designer",short:"Experience Designer",tag:"Nobody learns anything from slide 47 of 90.",
+  body:"You build learning people remember: simulations, branching scenarios, gamified certifications, mock deals. You care about how it feels to be the learner, and you're the reason someone said \"that was actually fun.\"",
+  power:"Engagement and retention. People show up, pay attention, and remember what you built.",
+  blind:"A beautiful experience still needs a clear business outcome, or it's hard to defend at budget time.",
+  pair:"The Performance Detective, who makes sure you're designing for the right problem.",
+  def:"Enablement is creating experiences that change how people think and act, so they perform when it counts.",
+  read:"Map It (Cathy Moore); Design for How People Learn (Dirksen)"}
+};
+const Q=[
+ ["A VP messages you: \"Win rates dropped this quarter.\" Your first move?",
+  {R:"Pull the funnel data by stage and region before saying anything",C:"Ask to sit in on three live deals this week",L:"Check whether reps can even find the current competitive battlecard",D:"Ask what changed: comp plan, territories, product, or people?",X:"Start sketching a practice scenario for the moment deals are slipping"}],
+ ["Which tool would you fight to keep?",
+  {R:"The CRM dashboard you built yourself",C:"Call recording and conversation intelligence",L:"A content hub with beautifully clean tagging",D:"A whiteboard and a good interview guide",X:"Your authoring tool, obviously"}],
+ ["Pick the compliment you'd frame and hang above your desk.",
+  {R:"\"Your program paid for itself in one quarter.\"",C:"\"I closed that deal because of our practice session.\"",L:"\"I found exactly what I needed in thirty seconds.\"",D:"\"You figured out what was actually wrong.\"",X:"\"That was the first training I actually enjoyed.\""}],
+ ["New-hire onboarding: what's non-negotiable?",
+  {R:"A ramp milestone tied to first pipeline created",C:"Manager-led certification with live role-play",L:"One clear path and one place for everything",D:"Interviews with top performers to learn what they do differently",X:"A capstone where they run a full mock deal end to end"}],
+ ["It's Friday at 4pm. Your guilty pleasure?",
+  {R:"Building a pivot table nobody asked for",C:"Leaving timestamped feedback on a rep's call",L:"Archiving outdated decks. So satisfying.",D:"Reading a dusty performance-improvement book",X:"Playing with a new branching scenario template"}],
+ ["A stakeholder asks you for \"a training on X.\" You say:",
+  {R:"\"Sure. What number should move when we're done?\"",C:"\"Let's make sure managers can reinforce it afterward.\"",L:"\"We might already have something. Let me check.\"",D:"\"Before we build anything, can I ask a few questions?\"",X:"\"Ooh. What if it was a game?\""}],
+ ["Biggest pet peeve?",
+  {R:"Programs measured only by completion rates",C:"One-and-done training with zero follow-up",L:"Seventeen versions of the same pitch deck",D:"Training as the fix for a comp plan problem",X:"Death by bullet points"}],
+ ["Which book is on your nightstand?",
+  {R:"Kirkpatrick's Four Levels of Training Evaluation",C:"The Coaching Habit",L:"Building a Second Brain",D:"Human Competence",X:"Design for How People Learn"}],
+ ["In meetings, you're the one who...",
+  {R:"Asks \"how will we measure that?\"",C:"Already talked to the field this morning",L:"Drops the link in chat before anyone finishes asking",D:"Asks \"but why?\" for the third time",X:"Is quietly storyboarding in the margins"}],
+ ["At the end of the year, success looks like:",
+  {R:"A slide showing enablement-influenced revenue",C:"Managers coaching without being reminded",L:"Reps stopped asking \"where is the...\"",D:"Fewer fires because the root causes got fixed",X:"People asking when the next session is"}]
+];
+const keys=Object.keys(T),L="ABCDE",$=id=>document.getElementById(id);
+// stable shuffle so letters don't map to the same type every time
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const order=Q.map(()=>{const k=[...keys];for(let i=k.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[k[i],k[j]]=[k[j],k[i]]}return k});
+let ans=Array(Q.length).fill(null),i=0;
+try{const s=JSON.parse(localStorage.getItem("enablerQuiz")||"null");if(s&&s.length===Q.length)ans=s;i=Math.max(0,ans.indexOf(null));if(i<0)i=Q.length-1}catch(e){}
+const save=()=>{try{localStorage.setItem("enablerQuiz",JSON.stringify(ans))}catch(e){}};
+
+// starburst
+{const p=[];for(let k=0;k<32;k++){const r=k%2?58:72,a=k*Math.PI/16;p.push((75+r*Math.cos(a)).toFixed(1)+","+(75+r*Math.sin(a)).toFixed(1))}$("star").setAttribute("points",p.join(" "))}
+
+$("types").innerHTML=keys.map(k=>`<div><strong>${T[k].short}</strong><p>${T[k].tag}</p></div>`).join("");
+
+function render(){
+ const [q,o]=Q[i];
+ $("count").textContent=`Question ${i+1} of ${Q.length}`;
+ $("prog").style.width=((ans.filter(a=>a).length)/Q.length*100)+"%";
+ $("qbox").innerHTML=`<div class="pop"><h2 class="q">${q}</h2><ul class="opts">${order[i].map((k,n)=>`<li><button class="opt" data-k="${k}" aria-pressed="${ans[i]===k}"><b>${L[n]}</b><span>${o[k]}</span></button></li>`).join("")}</ul></div>`;
+ $("back").disabled=i===0;
+ const last=i===Q.length-1;
+ $("next").textContent=last?"Reveal my type":"Next";
+ $("next").disabled=last?ans.includes(null):!ans[i];
+ $("hint").textContent=last&&ans.includes(null)?`${ans.filter(a=>!a).length} left unanswered`:"Tap an answer to continue";
+}
+$("qbox").addEventListener("click",e=>{
+ const b=e.target.closest(".opt");if(!b)return;
+ ans[i]=b.dataset.k;save();
+ if(i<Q.length-1){render();setTimeout(()=>{i++;render()},220)}else render();
+});
+$("back").addEventListener("click",()=>{if(i>0){i--;render()}});
+$("next").addEventListener("click",()=>{if(i<Q.length-1){i++;render()}else if(!ans.includes(null))show()});
+
+function show(){
+ const c={};keys.forEach(k=>c[k]=0);ans.forEach(a=>c[a]++);
+ const rank=[...keys].sort((a,b)=>c[b]-c[a]);
+ const top=rank[0],t=T[top],tie=c[rank[1]]===c[top];
+ const second=T[rank[1]];
+ const summary=`My enabler type: ${t.name}${tie?` (tied with ${second.name})`:""}. ${t.tag} My definition: ${t.def}`;
+ $("result").innerHTML=`<div class="pop">
+  <p class="kicker">The results are in. You are...</p>
+  <h2>${t.name}</h2>
+  <p class="tag">${t.tag}</p>
+  ${tie?`<p><strong>Plot twist:</strong> you tied with <strong>${second.name}</strong>. You're a hybrid, which honestly makes for a more interesting slide.</p>`:""}
+  <p>${t.body}</p>
+  <div class="grid">
+   <div class="box"><h3>Your superpower</h3><p>${t.power}</p></div>
+   <div class="box"><h3>Your blind spot</h3><p>${t.blind}</p></div>
+   <div class="box"><h3>Your work bestie</h3><p>${t.pair}</p></div>
+   <div class="box"><h3>Read next</h3><p>${t.read}</p></div>
+  </div>
+  <p class="def">"${t.def}"</p>
+  <p class="sec">Your full breakdown</p>
+  <div class="tally">${rank.map(k=>`<div class="row${k===top?" top":""}"><span>${T[k].short}</span><div class="t"><i style="width:${c[k]/Q.length*100}%"></i></div><span>${c[k]}/${Q.length}</span></div>`).join("")}</div>
+  <div class="nav" style="justify-content:flex-start;flex-wrap:wrap">
+   <button class="btn go" id="copy">Copy my result</button><button class="btn" id="again">Retake the quiz</button>
+  </div>
+  <p class="note">Just for fun: the five types are a playful lens, not a validated assessment. Most great enablers are a blend.</p>
+ </div>`;
+ $("quiz").classList.add("hide");$("result").classList.remove("hide");
+ $("result").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+ $("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(summary);e.target.textContent="Copied!"}catch(x){e.target.textContent="Copy blocked here"}});
+ $("again").addEventListener("click",()=>{ans=Array(Q.length).fill(null);i=0;save();$("result").classList.add("hide");$("quiz").classList.remove("hide");render()});
+}
+render();
+}
+</script>
+</body>
+</html>
